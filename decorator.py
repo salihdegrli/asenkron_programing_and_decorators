@@ -66,4 +66,8 @@ def retry(func):
                 elapsed = time.time()-start
                 print(f"{i+1}. try, duration: {elapsed:.2f}, exaption note: {e}")
         raise Exception(f"5 time tried and failed")
-    return wrapper()
+    return wrapper
+
+import functools
+def timer(func):
+    functools.wraps(func)

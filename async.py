@@ -104,5 +104,18 @@ async def main3():
 #böylelikle olası veri kayıplarının önüne geçmiş olur
 
 
+import asyncio
+import aiohttp
 
+async def fetch(session, url):
+    asyncio.sleep(1)
+    async with session.post(url) as response:
+        return await response.json()
 
+async def main(urls):
+    async with aiohttp.ClientSession() as session:
+        tasks = [
+            fetch(session, url)
+            for url in urls.values()
+        ]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
